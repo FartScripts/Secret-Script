@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret's Dih</title>
+<link rel="icon" href="https://lh3.googleusercontent.com/rd-gg-dl/AJfQ9KQeJo9_qc9QpsV9BFgsID3eCgHozWi9UDDRTnoK4ZS_8MY6juTGOj9VJP4Hjj8pp-vFz2SHj2DtlmY7dabNjvh1KyyRkT7a6zn713LMN6OCDcZ7XISKM4Sh5LcxCphAWw98uyEroi3SxF2STTaXlr--dGt14PQaeyEPqazhAH6KDOpMBQcEealS4_eVQjiXG9dFxQMRFdV29VdQsYoXRYWky-3i0BVAFBCw6e1IePRp_KeSA-Ed7TB_r5D9eTiaxq-RfxWLsGz9KF1on0ZQ5XZBWYEI6pUzeZZg8eTUsf2drwf4vBEmGz0xTU1DO0CXn48wQ10bhB6CyHWEvLZD2GMt2_9jXsKl7i45ElyjXM8mQYQa34a7NnZLUIEeGbjaxrSROgoGZFTEa5mM6-eJDS9Lj7ZYCJGADUxzCUDLlHmm8UQUfCX_nB3X4rBmWIetaCmBhkm6w7OlsU3ZTCcboHOSXF_L6wPGRebuoFa6WPAb-JypqSRX3Ae5rAeD16CGORjki_AGNG2JFUiwN69tHb1V9JHKYVhFM52xE8P5nAPXWXFfRDPtk3A5bpnzb0eBD8S24y4h34e5uMycS6tgdZ87sNqo8y-XgOOa_xourNbQhgyBvD3FepXU7KGT2CTRbaSOVvpolPx-eI1-YD5skunrgUOrRNaq78p1SH6qTjnTC1_9qyWFyle2Meg8GSSfpBWp4qIUIRdB1nT_9jpGQLx-aYnILFWpJpCRX38f5v91sVI9TtwIjP9TzTz-o2PXn9PakGTjY3eEdIMS2yh0r9Mk6dgn6YxGkmwdv2OiCoXW_eM4i3zesQeyDSi7YX0yD7hHJWBHyo3_o-1YaJ53FW8ciNYDSo4h6sMA6zzcqYMv7hvX3WBVhpiz_4-9UQxRcX6D-xFC0e3pwxr1WmF6n3CuTMccJ7EgmbhKC-6QR0oncYXH-eerNlLhkm8nAdpKaeQV6inLf5qnmCBQz1OHXsiWwdARviMF4J3UfMwtHXV8vkyHBEIXywFikPwg5A3r47lPAisko0iwP7fnX8jrKfhcDEZWNllkyV2Ib8kcJmKNxS5ft0inla2Y3LnhKVnFG7EER1pC6zQck3bYEXGJQD1QHW72D6oDRN4n3NP7UOd8Uv46nhU9z31rqmgCAidZmXogT_yQVoTsTHVLXQBvkpbgQD_iAuUtMUGi0TAFnLivNr0ZQX0bigwrGBJ8YctsvFHiK4E=s1024-rj" />
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+        background: linear-gradient(to bottom, #0d1b2a, #1b263b);
+        position: relative;
+        color: #fff;
+    }
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+    .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        padding: 30px 50px;
+        border-radius: 20px;
+        background: rgba(0,0,0,0.3);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    h1 {
+        font-size: 4rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 20px rgba(0,0,0,0.7);
+    }
+    .code-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    input {
+        width: 400px;
+        max-width: 90%;
+        padding: 15px;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        text-align: center;
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #00f260, #0575e6);
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: linear-gradient(135deg, #0575e6, #00f260);
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="content">
+    <h1>Secret's Dih</h1>
+    <div class="code-box">
+        <input type="text" id="copyText" value="loadstring(game:HttpGet('https://raw.githubusercontent.com/FartScripts/Blox-Fruit-Premium/refs/heads/main/Auto-Farm'))()" readonly>
+        <button onclick="copyCode()">Copy</button>
+    </div>
+</div>
+<script>
+    function copyCode() {
+        const copyText = document.getElementById("copyText");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999);
+        document.execCommand("copy");
+        alert("Code copied!");
+    }
+
+    const canvas = document.getElementById("rain");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // Create raindrops with more realistic effect
+    let drops = [];
+    for(let i=0; i<800; i++){
+        drops.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            length: Math.random() * 20 + 15,
+            velocity: Math.random() * 8 + 4,
+            opacity: Math.random() * 0.5 + 0.3
+        });
+    }
+
+    function drawRain() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for(let i=0; i<drops.length; i++){
+            let d = drops[i];
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(174,194,224,${d.opacity})`;
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x, d.y + d.length);
+            ctx.stroke();
+            d.y += d.velocity;
+            d.x += Math.sin(d.y/20) * 0.5; // slight wind effect
+            if(d.y > canvas.height){
+                d.y = -20;
+                d.x = Math.random() * canvas.width;
+            }
+        }
+        requestAnimationFrame(drawRain);
+    }
+    drawRain();
+</script>
+</body>
+</html>
